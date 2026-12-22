@@ -10,12 +10,11 @@ import { hasActionPermission } from '@helpers/permissions';
 import { useGetFeeApprovalList } from '@hooks/services/fee-engine';
 import { processFeeScenarioApproval } from '@services/fee-engine';
 import { type IApiErrorResponse } from '@typescript/services';
-import {
-  type IFeeApproval,
-  type FeeApprovalDecision
-} from '@typescript/services/fee-engine';
+import { type FeeApprovalDecision } from '@typescript/services/fee-engine';
 import { PendingApprovalStatus } from '@typescript/services/pending-approvals';
-import ApprovalRequestsTable from './ApprovalRequestsTable';
+import ApprovalRequestsTable, {
+  type ApprovalRequestRow
+} from './ApprovalRequestsTable';
 
 interface FeeEngineApprovalsTabProps {
   filterStatus: PendingApprovalStatus;
@@ -35,7 +34,7 @@ const FeeEngineApprovalsTab = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitting = useRef(false);
   const [decision, setDecision] = useState<{
-    row: IFeeApproval;
+    row: ApprovalRequestRow;
     action: FeeApprovalDecision;
   } | null>(null);
 
@@ -69,7 +68,7 @@ const FeeEngineApprovalsTab = ({
   };
 
   const handleApprovalAction = async (
-    row: IFeeApproval,
+    row: ApprovalRequestRow,
     action: FeeApprovalDecision
   ) => {
     const requestedAction = getFeeEngineApprovalAction(row.requestedAction);

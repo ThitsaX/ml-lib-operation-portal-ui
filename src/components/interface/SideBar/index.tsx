@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { Box, IconButton, Link, VStack } from '@chakra-ui/react';
 import SideBarAccordion from './SideBarAccordion';
 import SideBarItem from './SideBarItem';
-import { FiHome, FiRepeat, FiBarChart2, FiHelpCircle, FiMenu, FiBell, FiFileText, FiSettings as FiAdmin, FiDollarSign } from 'react-icons/fi';
+import { FiHome, FiRepeat, FiBarChart2, FiHelpCircle, FiMenu, FiBell, FiFileText, FiSettings as FiAdmin, FiPercent, FiDollarSign } from 'react-icons/fi';
 import { HiOutlineBuildingLibrary } from 'react-icons/hi2';
 import { AiOutlineAudit } from 'react-icons/ai';
 import { MdPendingActions } from 'react-icons/md';
@@ -240,6 +240,18 @@ const SideBar = ({ collapsed, toggleCollapse, width = DEFAULT_WIDTH, headerHeigh
                 menuId: 'fee_summary_report',
               },
               {
+                id: 'Pacs029TransactionSettlementReport',
+                label: t('ui.pacs_029_transaction_settlement_report'),
+                to: 'reports/pacs-029-transaction-settlement-report',
+                menuId: 'pacs_029_transaction_settlement_report',
+              },
+              {
+                id: 'Pacs029FeeSettlementReport',
+                label: t('ui.pacs_029_fee_settlement_report'),
+                to: 'reports/pacs-029-fee-settlement-report',
+                menuId: 'pacs_029_fee_settlement_report'
+              },
+              {
                 id: 'revenueSharingSummaryReport',
                 label: t('ui.revenue_sharing_summary_report'),
                 to: 'reports/revenue-sharing-summary-report',
@@ -252,6 +264,24 @@ const SideBar = ({ collapsed, toggleCollapse, width = DEFAULT_WIDTH, headerHeigh
                 menuId: 'revenue_sharing_detail_report',
               },
             ]}
+          />
+
+          <SideBarItem
+            to="/reports/fee-engine-setting"
+            id="feeEngineSetting"
+            icon={<FiAdmin />}
+            label={t('ui.fee_engine_setting')}
+            collapsed={collapsed}
+            menuId="fee_engine_setting"
+          />
+
+          <SideBarItem
+            to="/reports/rate-policy-setting"
+            id="ratePolicySetting"
+            icon={<FiPercent />}
+            label={t('ui.rate_policy_setting')}
+            collapsed={collapsed}
+            menuId="rate_policy_setting"
           />
 
           <SideBarItem

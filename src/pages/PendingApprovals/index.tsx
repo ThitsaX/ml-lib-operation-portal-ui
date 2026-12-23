@@ -21,9 +21,12 @@ import { OptionType } from '@components/interface/CustomSelect';
 import { hasActionPermission } from '@helpers/permissions';
 import { type RootState } from '@store';
 import { PendingApprovalStatus } from '@typescript/services/pending-approvals';
+import FeeEngineApprovalsTab from './components/FeeEngineApprovalsTab';
 import NdcThresholdApprovalsTab from './components/NdcThresholdApprovalsTab';
 import ParticipantApprovalsTab from './components/ParticipantApprovalsTab';
+import ApprovalRequestsTable from './components/ApprovalRequestsTable';
 import RevenueSharingApprovalsTab from './components/RevenueSharingApprovalsTab';
+
 
 const STATUS_OPTIONS = [
   { value: PendingApprovalStatus.PENDING, labelKey: 'ui.pending' },
@@ -31,25 +34,54 @@ const STATUS_OPTIONS = [
   { value: PendingApprovalStatus.REJECTED, labelKey: 'ui.rejected' }
 ] as const;
 
-const getStatusLabel = (status: PendingApprovalStatus, t: (key: string) => string) =>
+const getStatusLabel = (
+  status: PendingApprovalStatus,
+  t: (key: string) => string
+) =>
   STATUS_OPTIONS.find((option) => option.value === status)?.labelKey
-    ? t(STATUS_OPTIONS.find((option) => option.value === status)?.labelKey as string)
+    ? t(
+        STATUS_OPTIONS.find((option) => option.value === status)
+          ?.labelKey as string
+      )
     : status;
 
 const PendingApprovals = () => {
   const { t } = useTranslation();
-  const selectedTimezone = useSelector<RootState, ITimezoneOption>((state) => state.app.selectedTimezone);
+  const selectedTimezone = useSelector<RootState, ITimezoneOption>(
+    (state) => state.app.selectedTimezone
+  );
   const [activeTab, setActiveTab] = useState(0);
-  const [filterStatus, setFilterStatus] = useState<PendingApprovalStatus>(PendingApprovalStatus.PENDING);
+  const [filterStatus, setFilterStatus] = useState<PendingApprovalStatus>(
+    PendingApprovalStatus.PENDING
+  );
   const [participantCount, setParticipantCount] = useState(0);
   const [ndcThresholdCount, setNdcThresholdCount] = useState(0);
+
+  const [feeApprovalCount, setFeeApprovalCount] = useState(0);
+  const handleFeeApprovalCountChange = useCallback((count: number) => {
+    setFeeApprovalCount(count);
+  }, []);
+
   const [revenueSharingCount, setRevenueSharingCount] = useState(0);
+
   const canViewParticipantTab = hasActionPermission('GetPendingApprovalList');
   const canViewNdcThresholdTab =
     hasActionPermission('SubmitNdcThresholdApproval') &&
     hasActionPermission('GetNdcThresholdApprovalList') &&
     hasActionPermission('ModifyNdcThresholdApprovalAction');
+
+  const canViewFeeEngineTab =
+    hasActionPermission('GetFeeApprovalList') &&
+    hasActionPermission('ProcessFeePolicyCreationApproval') &&
+    hasActionPermission('ProcessFeePolicyScheduleRemovalApproval') &&
+    hasActionPermission('ProcessFeePolicyAssignmentApproval') &&
+    hasActionPermission('ProcessScenarioActivationApproval') &&
+    hasActionPermission('ProcessScenarioCreationApproval') &&
+    hasActionPermission('ProcessScenarioDeactivationApproval');
+  const canViewRatePolicyTab = canViewParticipantTab;
+
   const canViewRevenueSharingTab = hasActionPermission('GetPendingRevenueApprovalList');
+
 
   const handleParticipantCountChange = useCallback((count: number) => {
     setParticipantCount(count);
@@ -66,27 +98,52 @@ const PendingApprovals = () => {
 
 
   useEffect(() => {
-    const availableTabCount = Number(canViewParticipantTab) + Number(canViewNdcThresholdTab) + Number(canViewRevenueSharingTab);
+
+    const availableTabCount =
+      Number(canViewParticipantTab) +
+      Number(canViewNdcThresholdTab) +
+      Number(canViewRevenueSharingTab) +
+      Number(canViewFeeEngineTab) +
+      Number(canViewRatePolicyTab);
     if (availableTabCount > 0 && activeTab >= availableTabCount) {
       setActiveTab(0);
     }
-  }, [activeTab, canViewNdcThresholdTab, canViewParticipantTab, canViewRevenueSharingTab]);
-
+  }, [
+    activeTab,
+    canViewNdcThresholdTab,
+    canViewParticipantTab,
+    canViewRevenueSharingTab,
+    canViewFeeEngineTab,
+    canViewRatePolicyTab,
+  ]);
 
   return (
     <VStack align="flex-start" w="full" h="full" p="3" spacing={0} mt={10}>
-      <Heading fontSize="2xl" fontWeight="bold" mb={6}>{t('ui.pending_approvals')}</Heading>
+      <Heading fontSize="2xl" fontWeight="bold" mb={6}>
+        {t('ui.pending_approvals')}
+      </Heading>
 
       <CustomSelect
         width="225px"
-        options={STATUS_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+        options={STATUS_OPTIONS.map((option) => ({
+          value: option.value,
+          label: t(option.labelKey)
+        }))}
         value={{ value: filterStatus, label: getStatusLabel(filterStatus, t) }}
         onChange={(selectedOption: OptionType | null) =>
-          setFilterStatus((selectedOption?.value || PendingApprovalStatus.PENDING) as PendingApprovalStatus)
+          setFilterStatus(
+            (selectedOption?.value ||
+              PendingApprovalStatus.PENDING) as PendingApprovalStatus
+          )
         }
       />
 
-      <Tabs index={activeTab} onChange={setActiveTab} w="full" variant="unstyled" mt={6}>
+      <Tabs
+        index={activeTab}
+        onChange={setActiveTab}
+        w="full"
+        variant="unstyled"
+        mt={6}>
         <TabList borderBottom="1px solid" borderColor="gray.200" gap={6}>
           {canViewParticipantTab && (
             <Tab
@@ -99,7 +156,13 @@ const PendingApprovals = () => {
               _selected={{ color: 'primary', borderColor: 'primary' }}>
               <HStack spacing={3}>
                 <Text>{t('ui.participant')}</Text>
-                <Badge borderRadius="full" px={3} py={1} bg="purple.50" color="primary" fontSize="sm">
+                <Badge
+                  borderRadius="full"
+                  px={3}
+                  py={1}
+                  bg="purple.50"
+                  color="primary"
+                  fontSize="sm">
                   {participantCount}
                 </Badge>
               </HStack>
@@ -116,7 +179,13 @@ const PendingApprovals = () => {
               _selected={{ color: 'primary', borderColor: 'primary' }}>
               <HStack spacing={3}>
                 <Text>NDC Thresholds</Text>
-                <Badge borderRadius="full" px={3} py={1} bg="purple.50" color="primary" fontSize="sm">
+                <Badge
+                  borderRadius="full"
+                  px={3}
+                  py={1}
+                  bg="purple.50"
+                  color="primary"
+                  fontSize="sm">
                   {ndcThresholdCount}
                 </Badge>
               </HStack>
@@ -132,11 +201,46 @@ const PendingApprovals = () => {
               fontWeight="semibold"
               _selected={{ color: 'primary', borderColor: 'primary' }}>
               <HStack spacing={3}>
-                <Text>{t('ui.revenue_sharing')}</Text>
+                              <Text>{t('ui.revenue_sharing')}</Text>
                 <Badge borderRadius="full" px={3} py={1} bg="purple.50" color="primary" fontSize="sm">
                   {revenueSharingCount}
+                                 </Badge>
+              </HStack>
+            </Tab>
+          )}
+          {canViewFeeEngineTab && (
+            <Tab
+             px={1}
+              pb={3}
+              color="gray.700"
+              borderBottom="3px solid"
+              borderColor="transparent"
+              fontWeight="semibold"
+              _selected={{ color: 'primary', borderColor: 'primary' }}>
+              <HStack spacing={3}>
+                <Text>{t('ui.approval_fee_engine')}</Text>
+                <Badge
+                  borderRadius="full"
+                  px={3}
+                  py={1}
+                  bg="purple.50"
+                  color="primary"
+                  fontSize="sm">
+                  {feeApprovalCount}
                 </Badge>
               </HStack>
+            </Tab>
+          )}
+          {canViewRatePolicyTab && (
+            <Tab
+              px={1}
+              pb={3}
+              color="gray.700"
+              borderBottom="3px solid"
+              borderColor="transparent"
+              fontWeight="semibold"
+              _selected={{ color: 'primary', borderColor: 'primary' }}>
+              {t('ui.approval_rate_policies')}
             </Tab>
           )}
         </TabList>
@@ -166,6 +270,26 @@ const PendingApprovals = () => {
                 selectedTZString={selectedTimezone.value}
                 filterStatus={filterStatus}
                 onCountChange={handleRevenueSharingCountChange}
+              />
+            </TabPanel>
+          )}  
+          {canViewFeeEngineTab && (
+            <TabPanel px={0} pt={0} pb={0}>
+              <FeeEngineApprovalsTab
+                filterStatus={filterStatus}
+                selectedTZString={selectedTimezone.value}
+                onCountChange={handleFeeApprovalCountChange}
+              />
+            </TabPanel>
+          )}
+          {canViewRatePolicyTab && (
+            <TabPanel px={0} pt={0} pb={0}>
+              <ApprovalRequestsTable
+                key={filterStatus}
+                category="rates"
+                rows={[]}
+                selectedTZString={selectedTimezone.value}
+                showActions={false}
               />
             </TabPanel>
           )}

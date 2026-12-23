@@ -14,6 +14,8 @@ import TransferSettlementReport from './TransferSettlementReport'
 import FeeSettlementReport from './FeeSettlementReport'
 import FeeSettlementSummaryReport from './FeeSettlementSummaryReport'
 import FeeSummaryReport from './FeeSummaryReport'
+import Pacs029TransactionSettlementReport from './Pacs029TransactionSettlementReport'
+import Pacs029FeeSettlementReport from './Pacs029FeeSettlementReport'
 import RevenueSharingSummaryReport from './RevenueSharingSummaryReport'
 import RevenueSharingDetailReport from './RevenueSharingDetailReport'
 
@@ -32,6 +34,8 @@ export {
   FeeSettlementReport,
   FeeSettlementSummaryReport,
   FeeSummaryReport,
+  Pacs029TransactionSettlementReport,
+  Pacs029FeeSettlementReport,
   RevenueSharingSummaryReport,
   RevenueSharingDetailReport
 }

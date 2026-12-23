@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2024-2026 ThitsaWorks Pte. Ltd.
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { Auth, Main } from '@layouts';
 
 /* Pages */
@@ -9,7 +10,9 @@ import Login from '@pages/Login';
 import ChangePassword from '@pages/ChangePassword';
 import {
   SettlementBankReport, SettlementBankReportUseCase, SettlementOverviewReport, SettlementDetailReport, SettlementSummaryReport,
-  SettlementStatementReport, SettlementAuditReport, AuditReport, TransactionDetailReport, ManagementSummaryReport, TransferSettlementReport, FeeSettlementReport, FeeSettlementSummaryReport, FeeSummaryReport, RevenueSharingSummaryReport, RevenueSharingDetailReport
+  SettlementStatementReport, SettlementAuditReport, AuditReport, TransactionDetailReport, ManagementSummaryReport, 
+  TransferSettlementReport, FeeSettlementReport, FeeSettlementSummaryReport, FeeSummaryReport, Pacs029TransactionSettlementReport, 
+  Pacs029FeeSettlementReport, RevenueSharingSummaryReport, RevenueSharingDetailReport
 } from '@pages/Reports';
 import Transfer from '@pages/Transfer';
 import User from '@pages/UserManagement/User';
@@ -24,10 +27,17 @@ import ProtectedRoute from "./ProtectedRoute";
 import SystemAdmin from '@pages/SystemAdmin';
 import NdcAlertSettings from '@pages/SystemAdmin/NdcAlertSettings';
 import NotificationDeliveryLog from '@pages/NotificationDeliveryLog';
+import FeeEngineSetting from '@pages/FeeEngineSetting';
+import RatePolicySettingLoading from '@pages/RatePolicySetting/components/RatePolicySettingLoading';
 import PartyRegistry from '@pages/RevenueSharing/PartyRegistry';
 import RevenueConfig from '@pages/RevenueSharing/RevenueConfig';
 import RevenueRoundingSetting from '@pages/RevenueSharing/RevenueRoundingSetting';
 
+const RatePolicySetting = lazy<ComponentType>(() =>
+  import.meta.env.DEV
+    ? import('@pages/RatePolicySetting/DevelopmentPreview')
+    : import('@pages/RatePolicySetting')
+);
 
 export const router = createBrowserRouter([
   {
@@ -119,6 +129,24 @@ export const router = createBrowserRouter([
       {
         path: "reports",
         children: [
+          {
+            path: "fee-engine-setting",
+            element: (
+              <ProtectedRoute allowedMenuId="fee_engine_setting">
+                <FeeEngineSetting />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "rate-policy-setting",
+            element: (
+              <ProtectedRoute allowedMenuId="rate_policy_setting">
+                <Suspense fallback={<RatePolicySettingLoading />}>
+                  <RatePolicySetting />
+                </Suspense>
+              </ProtectedRoute>
+            ),
+          },
           {
             path: "settlement-bank-report",
             element: (
@@ -244,6 +272,22 @@ export const router = createBrowserRouter([
             element: (
               <ProtectedRoute allowedMenuId="fee_settlement_summary_report">
                 <FeeSettlementSummaryReport />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "pacs-029-transaction-settlement-report",
+            element: (
+              <ProtectedRoute allowedMenuId="pacs_029_transaction_settlement_report">
+                <Pacs029TransactionSettlementReport />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "pacs-029-fee-settlement-report",
+            element: (
+              <ProtectedRoute allowedMenuId="pacs_029_fee_settlement_report">
+                <Pacs029FeeSettlementReport />
               </ProtectedRoute>
             ),
           },

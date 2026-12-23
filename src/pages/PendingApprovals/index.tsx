@@ -25,6 +25,8 @@ import FeeEngineApprovalsTab from './components/FeeEngineApprovalsTab';
 import NdcThresholdApprovalsTab from './components/NdcThresholdApprovalsTab';
 import ParticipantApprovalsTab from './components/ParticipantApprovalsTab';
 import ApprovalRequestsTable from './components/ApprovalRequestsTable';
+import RevenueSharingApprovalsTab from './components/RevenueSharingApprovalsTab';
+
 
 const STATUS_OPTIONS = [
   { value: PendingApprovalStatus.PENDING, labelKey: 'ui.pending' },
@@ -54,15 +56,20 @@ const PendingApprovals = () => {
   );
   const [participantCount, setParticipantCount] = useState(0);
   const [ndcThresholdCount, setNdcThresholdCount] = useState(0);
+
   const [feeApprovalCount, setFeeApprovalCount] = useState(0);
   const handleFeeApprovalCountChange = useCallback((count: number) => {
     setFeeApprovalCount(count);
   }, []);
+
+  const [revenueSharingCount, setRevenueSharingCount] = useState(0);
+
   const canViewParticipantTab = hasActionPermission('GetPendingApprovalList');
   const canViewNdcThresholdTab =
     hasActionPermission('SubmitNdcThresholdApproval') &&
     hasActionPermission('GetNdcThresholdApprovalList') &&
     hasActionPermission('ModifyNdcThresholdApprovalAction');
+
   const canViewFeeEngineTab =
     hasActionPermission('GetFeeApprovalList') &&
     hasActionPermission('ProcessFeePolicyCreationApproval') &&
@@ -73,6 +80,9 @@ const PendingApprovals = () => {
     hasActionPermission('ProcessScenarioDeactivationApproval');
   const canViewRatePolicyTab = canViewParticipantTab;
 
+  const canViewRevenueSharingTab = hasActionPermission('GetPendingRevenueApprovalList');
+
+
   const handleParticipantCountChange = useCallback((count: number) => {
     setParticipantCount(count);
   }, []);
@@ -81,10 +91,18 @@ const PendingApprovals = () => {
     setNdcThresholdCount(count);
   }, []);
 
+
+  const handleRevenueSharingCountChange = useCallback((count: number) => {
+    setRevenueSharingCount(count);
+  }, []);
+
+
   useEffect(() => {
+
     const availableTabCount =
       Number(canViewParticipantTab) +
       Number(canViewNdcThresholdTab) +
+      Number(canViewRevenueSharingTab) +
       Number(canViewFeeEngineTab) +
       Number(canViewRatePolicyTab);
     if (availableTabCount > 0 && activeTab >= availableTabCount) {
@@ -92,10 +110,11 @@ const PendingApprovals = () => {
     }
   }, [
     activeTab,
-    canViewFeeEngineTab,
     canViewNdcThresholdTab,
     canViewParticipantTab,
-    canViewRatePolicyTab
+    canViewRevenueSharingTab,
+    canViewFeeEngineTab,
+    canViewRatePolicyTab,
   ]);
 
   return (
@@ -172,9 +191,26 @@ const PendingApprovals = () => {
               </HStack>
             </Tab>
           )}
-          {canViewFeeEngineTab && (
+          {canViewRevenueSharingTab && (
             <Tab
               px={1}
+              pb={3}
+              color="gray.700"
+              borderBottom="3px solid"
+              borderColor="transparent"
+              fontWeight="semibold"
+              _selected={{ color: 'primary', borderColor: 'primary' }}>
+              <HStack spacing={3}>
+                              <Text>{t('ui.revenue_sharing')}</Text>
+                <Badge borderRadius="full" px={3} py={1} bg="purple.50" color="primary" fontSize="sm">
+                  {revenueSharingCount}
+                                 </Badge>
+              </HStack>
+            </Tab>
+          )}
+          {canViewFeeEngineTab && (
+            <Tab
+             px={1}
               pb={3}
               color="gray.700"
               borderBottom="3px solid"
@@ -228,6 +264,15 @@ const PendingApprovals = () => {
               />
             </TabPanel>
           )}
+          {canViewRevenueSharingTab && (
+            <TabPanel px={0} pt={0} pb={0}>
+              <RevenueSharingApprovalsTab
+                selectedTZString={selectedTimezone.value}
+                filterStatus={filterStatus}
+                onCountChange={handleRevenueSharingCountChange}
+              />
+            </TabPanel>
+          )}  
           {canViewFeeEngineTab && (
             <TabPanel px={0} pt={0} pb={0}>
               <FeeEngineApprovalsTab

@@ -62,6 +62,8 @@ export const privateRoutes = {
   generateFeeSettlementSummaryReport: '/secured/generateFeeSettlementSummaryReport',
   generatePacsTransactionAmountReport: '/secured/generatePacsTransactionAmountReport',
   generatePacsFeeAmountReport: '/secured/generatePacsFeeAmountReport',
+  generateRevenueSharingSummaryReport: '/secured/generateRevenueSharingSummaryReport',
+  generateRevenueSharingDetailReport: '/secured/generateRevenueSharingDetailReport',
 
   resetPassword: '/secured/resetPassword',
   getAllIdType: '/secured/getAllIdType',
@@ -143,7 +145,18 @@ export const privateRoutes = {
   requestScenarioDeactivationApproval: '/secured/catalyst/requestScenarioDeactivationApproval',
   requestScenarioActivationApproval: '/secured/catalyst/requestScenarioActivationApproval',
   requestScenarioCreationApproval: '/secured/catalyst/requestScenarioCreationApproval',
-  getFeeScenarioList: '/secured/catalyst/getFeeScenarioList'
+  getFeeScenarioList: '/secured/catalyst/getFeeScenarioList',
+
+  createRevenueParty: '/secured/createRevenueParty',
+  modifyRevenueParty: '/secured/modifyRevenueParty',
+  modifyRevenuePartyStatus: '/secured/modifyRevenuePartyStatus',
+  getRevenuePartyList: '/secured/getRevenuePartyList',
+  getRevenueConfigList: '/secured/getRevenueConfigList',
+  createRevenueApprovalRequest: '/secured/createRevenueApprovalRequest',
+  getPendingRevenueApprovalList: '/secured/getPendingRevenueApprovalList',
+  modifyRevenueApprovalAction: '/secured/modifyRevenueApprovalAction',
+  createRevenueRoundingPolicy: '/secured/createRevenueRoundingPolicy',
+  getRevenueRoundingPolicy: '/secured/getRevenueRoundingPolicy'
 };
 
 const routes = {

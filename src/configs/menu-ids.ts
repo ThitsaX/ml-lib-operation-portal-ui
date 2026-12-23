@@ -37,5 +37,11 @@ export const menuIds : Record<string, number>= {
     'pacs_029_transaction_settlement_report': 35,
     'pacs_029_fee_settlement_report': 36,
     'fee_engine_setting': 37,
-    'rate_policy_setting': 37
+    'rate_policy_setting': 37,
+    'revenue_sharing_settings': 1000,
+    'party_registry': 1001,
+    'revenue_config': 1002,
+    'revenue_rounding_setting': 1003,
+    'revenue_sharing_summary_report': 1004,
+    'revenue_sharing_detail_report': 1005,
 }

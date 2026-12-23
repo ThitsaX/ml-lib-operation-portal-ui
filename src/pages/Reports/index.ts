@@ -16,6 +16,8 @@ import FeeSettlementSummaryReport from './FeeSettlementSummaryReport'
 import FeeSummaryReport from './FeeSummaryReport'
 import Pacs029TransactionSettlementReport from './Pacs029TransactionSettlementReport'
 import Pacs029FeeSettlementReport from './Pacs029FeeSettlementReport'
+import RevenueSharingSummaryReport from './RevenueSharingSummaryReport'
+import RevenueSharingDetailReport from './RevenueSharingDetailReport'
 
 export {
   SettlementBankReport,
@@ -33,5 +35,7 @@ export {
   FeeSettlementSummaryReport,
   FeeSummaryReport,
   Pacs029TransactionSettlementReport,
-  Pacs029FeeSettlementReport
+  Pacs029FeeSettlementReport,
+  RevenueSharingSummaryReport,
+  RevenueSharingDetailReport
 }
